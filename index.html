@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntraBio</title>
+<meta name="description" content="IntraBio is a non-profit research lab interpreting biological AI models, so that what they learn can be understood, measured and kept safe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2321'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%23f3efe7'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%23c2683f'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f3efe7;
+    --bg-raised: #ebe5da;
+    --ink: #1c2321;
+    --ink-soft: #4a524f;
+    --ink-faint: #868c88;
+    --rule: #d6cfc2;
+    --accent: #c2683f;
+    --accent-soft: rgba(194, 104, 63, .14);
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --measure: 40rem;
+    --wide: 68rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816;
+      --bg-raised: #1c211f;
+      --ink: #ece7dd;
+      --ink-soft: #b3b0a8;
+      --ink-faint: #7b7f7a;
+      --rule: #2c322f;
+      --accent: #e08a5f;
+      --accent-soft: rgba(224, 138, 95, .16);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141816;
+    --bg-raised: #1c211f;
+    --ink: #ece7dd;
+    --ink-soft: #b3b0a8;
+    --ink-faint: #7b7f7a;
+    --rule: #2c322f;
+    --accent: #e08a5f;
+    --accent-soft: rgba(224, 138, 95, .16);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .2em; transition: color .15s, text-decoration-color .15s; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  ::selection { background: var(--accent-soft); }
+
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+  .mono { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* nav */
+  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header.top.scrolled { border-bottom-color: var(--rule); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .wordmark { font-size: 1.375rem; font-weight: 500; text-decoration: none; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: .55rem; }
+  .wordmark .dots { display: inline-flex; gap: 3px; }
+  .wordmark .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: block; }
+  .wordmark .dots i:last-child { background: var(--accent); }
+  nav.links { display: flex; gap: 1.75rem; align-items: center; }
+  nav.links a { text-decoration: none; color: var(--ink-soft); }
+  nav.links a:hover { color: var(--accent); }
+  .theme-btn { background: none; border: 1px solid var(--rule); color: var(--ink-soft); width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* hero */
+  .hero { padding: 7rem 0 4.5rem; }
+  .hero .eyebrow { color: var(--ink-faint); margin-bottom: 2rem; display: block; }
+  .hero h1 {
+    font-weight: 300;
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    margin: 0 0 2rem;
+    max-width: 14ch;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p.lede { font-size: 1.375rem; line-height: 1.5; color: var(--ink-soft); max-width: 34rem; margin: 0 0 2.5rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+  .ctas a { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .ctas a:hover { border-color: var(--accent); }
+
+  /* sequence strip */
+  .strip { margin: 4.5rem 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 1.25rem 0 1rem; overflow: hidden; }
+  .strip .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; color: var(--ink-faint); margin-bottom: .75rem; }
+  .seq { font-family: var(--mono); font-size: .95rem; letter-spacing: .14em; white-space: nowrap; overflow: hidden; color: var(--ink-faint); line-height: 2.1; }
+  .seq span { display: inline-block; width: 1.1em; text-align: center; border-radius: 3px; transition: background-color .9s ease, color .9s ease; }
+  .seq span.on { color: var(--ink); }
+  .legend { display: flex; gap: 1rem; align-items: center; }
+  .legend .bar { width: 4.5rem; height: 6px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--accent)); border: 1px solid var(--rule); }
+
+  /* sections */
+  section.block { padding: 6rem 0; border-top: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem 4rem; }
+  .grid > .label { color: var(--ink-faint); padding-top: .55rem; }
+  h2 { font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 2rem; max-width: 22ch; }
+  .prose { max-width: var(--measure); }
+  .prose p { margin: 0 0 1.35rem; }
+  .prose p.big { font-size: 1.375rem; line-height: 1.5; }
+
+  dfn { font-style: normal; border-bottom: 1px dotted var(--ink-faint); cursor: help; position: relative; }
+  .def { display: block; margin: 1.75rem 0 2rem; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: var(--bg-raised); border-radius: 0 6px 6px 0; }
+  .def .word { font-style: italic; font-size: 1.25rem; }
+  .def .pos { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; color: var(--ink-faint); margin-left: .5rem; text-transform: uppercase; }
+  .def .meaning { display: block; color: var(--ink-soft); font-size: 1.0625rem; margin-top: .25rem; }
+
+  /* work cards */
+  .cards { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .cards li { border-bottom: 1px solid var(--rule); }
+  .cards a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.5rem; align-items: baseline; padding: 1.75rem 0; text-decoration: none; }
+  .cards .num { color: var(--ink-faint); }
+  .cards h3 { margin: 0 0 .35rem; font-weight: 400; font-size: 1.6rem; letter-spacing: -.01em; }
+  .cards p { margin: 0; color: var(--ink-soft); max-width: 36rem; }
+  .cards .tag { color: var(--ink-faint); white-space: nowrap; }
+  .cards .arrow { display: inline-block; transition: transform .2s; margin-left: .35rem; }
+  .cards a:hover h3 { color: var(--accent); }
+  .cards a:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-top: .5rem; }
+  .principles div { background: var(--bg); padding: 1.75rem 1.5rem 2rem; }
+  .principles .mono { color: var(--accent); display: block; margin-bottom: 1rem; }
+  .principles h4 { margin: 0 0 .5rem; font-weight: 500; font-size: 1.2rem; }
+  .principles p { margin: 0; color: var(--ink-soft); font-size: 1.0625rem; line-height: 1.55; }
+
+  /* contact */
+  .contact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; max-width: var(--measure); }
+  .contact-row .mono { color: var(--ink-faint); display: block; margin-bottom: .35rem; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--rule); padding: 4rem 0 2.5rem; background: var(--bg-raised); }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+  .foot .tagline { font-size: 1.5rem; font-weight: 300; line-height: 1.25; max-width: 18ch; margin: 0; }
+  .foot h5 { margin: 0 0 1rem; color: var(--ink-faint); font-weight: 400; }
+  .foot ul { list-style: none; padding: 0; margin: 0; }
+  .foot li { margin-bottom: .45rem; }
+  .foot li a { text-decoration: none; color: var(--ink-soft); font-size: 1.0625rem; }
+  .foot li a:hover { color: var(--accent); }
+  .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--ink-faint); }
+  .bottom a { text-decoration: none; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .seq span { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 1rem; }
+    .principles { grid-template-columns: 1fr; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 1.0625rem; }
+    .wrap { padding: 0 1rem; }
+    nav.links { gap: 1rem; }
+    nav.links a.hide-sm { display: none; }
+    .hero { padding: 4.5rem 0 3rem; }
+    .hero p.lede { font-size: 1.2rem; }
+    section.block { padding: 4rem 0; }
+    .cards a { grid-template-columns: 2rem 1fr; }
+    .cards .tag { grid-column: 2; }
+    .contact-row { grid-template-columns: 1fr; }
+    .strip .row .legend { display: none; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="top" id="header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="IntraBio home"><span class="dots"><i></i><i></i></span>IntraBio</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow mono">Non-profit research lab</span>
+      <h1>Reading the minds of <em>biological</em> models</h1>
+      <p class="lede">IntraBio studies what AI models of proteins, genomes and cells have actually learned, so the field can understand them, measure them honestly, and keep them from becoming a biosecurity risk.</p>
+      <div class="ctas">
+        <a href="#work">Our research areas →</a>
+        <a href="#contact">Work with us →</a>
+      </div>
+
+      <div class="strip" aria-hidden="true">
+        <div class="row mono">
+          <span>layer 18 · feature 2,417 · activation</span>
+          <span class="legend">low <span class="bar"></span> high</span>
+        </div>
+        <div class="seq" id="seq"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap grid">
+      <span class="label mono reveal">01 — About</span>
+      <div class="prose reveal">
+        <h2>Biology’s most powerful models are also its least understood.</h2>
+        <p class="big">Protein and genomic language models now design enzymes, predict variant effects and propose new sequences. We can see what they output. We rarely know why.</p>
+        <p>That gap matters twice over. Scientifically, a model that scores well on a benchmark may be leaning on shortcuts, memorized families or dataset artifacts instead of biology. For safety, a model that has quietly learned something hazardous cannot be governed by looking at its outputs alone.</p>
+        <span class="def"><span class="word">in·ter·pret</span><span class="pos">verb</span><span class="meaning">To open a trained model and identify the internal features and circuits that drive its predictions, then test whether they correspond to real biology.</span></span>
+        <p>IntraBio exists to close that gap. We build interpretability methods for biological foundation models, audit what they encode, and publish the measurements openly, with their error bars and their limits stated.</p>
+        <span class="def"><span class="word">bi·o·se·cu·ri·ty</span><span class="pos">noun</span><span class="meaning">Practices that reduce the chance that biological knowledge, materials or tools are used to cause harm, whether by accident or on purpose.</span></span>
+        <p>We are a non-profit because this work should not depend on a product roadmap. Our results, code and evaluations are public by default, except where releasing a specific artifact would itself give uplift. When that line comes up, we hold it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap grid">
+      <span class="label mono reveal">02 — Work</span>
+      <div class="reveal">
+        <h2>Four research programs.</h2>
+        <ul class="cards">
+          <li><a href="#contact">
+            <span class="num mono">A</span>
+            <div><h3>Mechanistic probes<span class="arrow">→</span></h3><p>Sparse features, circuits and attribution for protein and DNA language models, checked against known structure and function.</p></div>
+            <span class="tag mono">Interpretability</span>
+          </a></li>
+          <li><a href="#contact">
+            <span class="num mono">B</span>
+            <div><h3>Capability audits<span class="arrow">→</span></h3><p>Measuring whether a model represents hazardous functions, using evaluations designed to detect a capability without teaching it.</p></div>
+            <span class="tag mono">Biosecurity</span>
+          </a></li>
+          <li><a href="#contact">
+            <span class="num mono">C</span>
+            <div><h3>Honest benchmarks<span class="arrow">→</span></h3><p>Null baselines, noise ceilings and leakage checks for claims about biological models, so a reported number means what it says.</p></div>
+            <span class="tag mono">Measurement</span>
+          </a></li>
+          <li><a href="#contact">
+            <span class="num mono">D</span>
+            <div><h3>Policy translation<span class="arrow">→</span></h3><p>Turning technical findings into guidance that model developers, funders and regulators can actually use.</p></div>
+            <span class="tag mono">Governance</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="principles">
+    <div class="wrap grid">
+      <span class="label mono reveal">03 — Principles</span>
+      <div class="reveal">
+        <h2>How we work.</h2>
+        <div class="principles">
+          <div><span class="mono">i.</span><h4>Measure before claiming</h4><p>Every result ships with its baseline, its floor and the conditions under which it stops holding.</p></div>
+          <div><span class="mono">ii.</span><h4>Understand without uplifting</h4><p>We study what models know. We do not build tools that make dangerous sequences easier to design.</p></div>
+          <div><span class="mono">iii.</span><h4>Open by default</h4><p>Methods, code and negative results are published so others can check them and build on them.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap grid">
+      <span class="label mono reveal">04 — Contact</span>
+      <div class="prose reveal">
+        <h2>Help us understand what these models know.</h2>
+        <p>We work with model developers who want their systems audited, biologists who can tell real features from artifacts, and funders who believe this research should stay public. If that sounds like you, write to us.</p>
+        <div class="contact-row">
+          <div><span class="mono">Collaborations</span><a href="mailto:hello@intrabio.org">hello@intrabio.org</a></div>
+          <div><span class="mono">Join the lab</span><a href="mailto:careers@intrabio.org">careers@intrabio.org</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="tagline">Interpreting biological AI, in the open.</p>
+      <div><h5 class="mono">Research</h5><ul>
+        <li><a href="#work">Mechanistic probes</a></li>
+        <li><a href="#work">Capability audits</a></li>
+        <li><a href="#work">Honest benchmarks</a></li>
+        <li><a href="#work">Policy translation</a></li>
+      </ul></div>
+      <div><h5 class="mono">Lab</h5><ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div><h5 class="mono">Connect</h5><ul>
+        <li><a href="https://github.com/saanviiyer/intrabio">GitHub</a></li>
+        <li><a href="mailto:hello@intrabio.org">Email</a></li>
+      </ul></div>
+    </div>
+    <div class="bottom mono">
+      <span>© <span id="yr">2026</span> IntraBio · A non-profit research lab</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // theme toggle
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('intrabio-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('intrabio-theme', next); } catch (e) {}
+    });
+  })();
+
+  // sticky header rule
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function () { header.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+  // feature-activation strip: an illustrative, randomly generated sequence
+  (function () {
+    var AA = 'ACDEFGHIKLMNPQRSTVWY', N = 90, el = document.getElementById('seq'), spans = [];
+    for (var i = 0; i < N; i++) {
+      var s = document.createElement('span');
+      s.textContent = AA[Math.floor(Math.random() * AA.length)];
+      el.appendChild(s); spans.push(s);
+    }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var t = Math.random() * 10;
+    function paint() {
+      var c1 = (Math.sin(t * .37) * .5 + .5) * N, c2 = (Math.cos(t * .23) * .5 + .5) * N;
+      spans.forEach(function (s, i) {
+        var a = Math.max(Math.exp(-Math.pow((i - c1) / 4, 2)), .75 * Math.exp(-Math.pow((i - c2) / 3, 2)));
+        a = a < .08 ? 0 : a;
+        s.style.backgroundColor = a ? 'color-mix(in srgb, var(--accent) ' + Math.round(a * 70) + '%, transparent)' : 'transparent';
+        s.classList.toggle('on', a > .35);
+      });
+      t += .9;
+    }
+    paint();
+    if (!reduce) setInterval(paint, 1100);
+  })();
+</script>
+</body>
+</html>
