@@ -1,8 +1,12 @@
-# IntraBio
+# Candela
 
-Website for IntraBio, a non-profit research lab interpreting biological AI models for science and biosecurity.
+Website for Candela, a nonprofit research lab for AI × Bio safety that concentrates on interpretability and evaluation techniques.
 
-Static single page: `index.html` (no build step). Served with GitHub Pages from `main`.
+The site is one static page, `index.html`, with no build step. GitHub Pages serves it from `main`.
+
+- `logo.svg`: door, keyhole light and company name
+- `mark.svg`: main logo without the name
+- `favicon.svg`: keyhole only, for browser tabs
 
 Preview locally:
 
@@ -10,4 +14,6 @@ Preview locally:
 python3 -m http.server 8000
 ```
 
-Placeholders to replace before launch: the contact emails (`hello@intrabio.org`, `careers@intrabio.org`) and the "Work" cards, which currently link to the contact section.
+## Mailing list
+
+The form is not connected to a provider yet. Set `SUBSCRIBE_URL` near the bottom of `index.html` to your provider's form URL. Until then, the form tells visitors that their address was not saved.
