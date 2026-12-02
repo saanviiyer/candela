@@ -60,7 +60,6 @@
   input::placeholder { color: #75609b; opacity: 1; }
   button { border: 0; background: var(--yellow); color: var(--purple); font: 500 1.05rem var(--hand); padding: 0 1.3rem; cursor: pointer; }
   button:hover { background: var(--amber); }
-  button:disabled { cursor: wait; }
   #status { min-height: 1.6em; margin-top: .7rem; max-width: 37rem; font-size: 1rem; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -133,7 +132,10 @@
   <section class="row subscribe" id="subscribe">
     <div><h2><span class="sine">subscribe to mailing list</span></h2></div>
     <div>
-      <form id="form" novalidate>
+      <!-- To open the list, add this attribute to the form with your Buttondown username:
+           action="https://buttondown.com/api/emails/embed-subscribe/USERNAME" -->
+      <form id="form" method="post" novalidate>
+        <input type="hidden" name="embed" value="1">
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="enter email..." required aria-describedby="status">
         <button>subscribe</button>
@@ -150,37 +152,20 @@
 </footer>
 
 <script>
-  // Paste the form URL from your mailing list provider (Buttondown, Formspree, etc.).
-  // It must accept a cross-origin POST with an "email" field. Until it is set, nothing is sent or stored.
-  const SUBSCRIBE_URL = '';
-
+  // Buttondown needs a normal form submission, because it may show the visitor a CAPTCHA.
   const form = document.getElementById('form');
   const email = document.getElementById('email');
   const status = document.getElementById('status');
-  const button = form.querySelector('button');
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  form.addEventListener('submit', (event) => {
+    status.textContent = '';
     if (!email.checkValidity()) {
+      event.preventDefault();
       status.textContent = 'Enter a full email address, like name@example.org.';
       email.focus();
-      return;
-    }
-    if (!SUBSCRIBE_URL) {
+    } else if (!form.hasAttribute('action')) {
+      event.preventDefault();
       status.textContent = 'The mailing list is not open yet, so your address was not saved. Please check back soon.';
-      return;
-    }
-    button.disabled = true;
-    status.textContent = 'Subscribing...';
-    try {
-      const response = await fetch(SUBSCRIBE_URL, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(response.status);
-      form.reset();
-      status.textContent = 'You are subscribed.';
-    } catch {
-      status.textContent = 'That did not go through. Please try again.';
-    } finally {
-      button.disabled = false;
     }
   });
 </script>

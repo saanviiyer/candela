@@ -16,4 +16,10 @@ python3 -m http.server 8000
 
 ## Mailing list
 
-The form is not connected to a provider yet. Set `SUBSCRIBE_URL` near the bottom of `index.html` to your provider's form URL. Until then, the form tells visitors that their address was not saved.
+The form is built for [Buttondown](https://buttondown.com) and is not connected to an account yet. To connect it, add this attribute to the `<form>` in `index.html`, with your Buttondown username:
+
+```html
+action="https://buttondown.com/api/emails/embed-subscribe/USERNAME"
+```
+
+Until then, the form tells visitors that their address was not saved.
