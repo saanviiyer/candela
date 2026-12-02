@@ -1,6 +1,6 @@
 # Candela
 
-Website for Candela, a nonprofit research lab for AI × Bio safety that concentrates on interpretability and evaluation techniques.
+Website for Candela, an independent biosecurity research nonprofit that builds white-box interpretability methods and empirical evaluations for biological AI.
 
 The site is static HTML with no build step. GitHub Pages serves it from `main`.
 

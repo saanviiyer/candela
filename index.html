@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candela | AI × Bio Safety</title>
-<meta name="description" content="Candela is a nonprofit research lab for AI × Bio safety, concentrating on interpretability and evaluation techniques.">
+<title>Candela | AI Biosecurity Research</title>
+<meta name="description" content="Candela is an independent biosecurity research nonprofit. We build white-box interpretability methods and empirical evaluations for biological AI.">
 <meta name="theme-color" content="#e8e8eb">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -37,50 +37,50 @@
 <path fill="#fff200" d="M78 203A14 14 0 0 1 86 228.500L84 240L92 270Q93 274 89 274H67Q63 274 64 270L72 240L70 228.500A14 14 0 0 1 78 203Z"/></g>
 </svg>
     <div>
-      <h1>AI × Bio Safety</h1>
-      <p>Concentrating on <span class="sine">Interpretability</span> and <span class="sine">Evaluation</span> techniques</p>
-      <p>501(c)(3) nonprofit</p>
+      <h1>White-box <span class="sine">interpretability</span> and empirical <span class="sine">evaluations</span> for AI biosecurity.</h1>
+      <p>Independent biosecurity research nonprofit</p>
       <a class="button" href="#work">Our work →</a>
     </div>
   </section>
 
   <section class="band" id="vision">
-    <h2><span class="sine">our vision</span></h2>
+    <h2><span class="sine">Our Vision</span></h2>
     <div>
-      <p class="statement">We shine light on biological AI models and measure what they can do.</p>
-      <p>Candela is named after the SI unit of luminous intensity. We want developers, biosecurity researchers, and policymakers to have the ground truth they need to deploy biological AI safely.</p>
+      <p class="statement">Biological foundation models are scaling faster than our ability to verify what they know or can be steered to design.</p>
+      <p>Biosecurity depends on closing that gap. Behavioral benchmarks alone miss latent capabilities and safeguards that collapse under fine-tuning. Named after the SI unit of luminous intensity, Candela builds white-box methods to measure internal biological representations and give developers, biosecurity researchers, and policymakers empirical ground truth.</p>
       <a class="button" href="vision/">Read our full vision →</a>
     </div>
   </section>
 
   <section class="band" id="work">
-    <h2><span class="sine">our work</span></h2>
+    <h2><span class="sine">Our Work</span></h2>
     <dl class="list">
       <div>
-        <dt>Interpretability</dt>
-        <dd>We are building methods for understanding the representations of biology inside models. The approach is white-box, which means we study a model’s weights and internal activations along with its outputs.</dd>
+        <dt>White-Box Interpretability</dt>
+        <dd>We study internal representations, functional circuits, and activation steering in open-weights biological models. Our goal is to test whether safety interventions actually remove dual-use capabilities or merely hide them, and to distinguish genuine biological modeling from proxy reward-hacking.</dd>
       </div>
       <div>
-        <dt>Evaluation</dt>
-        <dd>We develop evaluations that measure what AI models can do in biology.</dd>
+        <dt>Capability Evaluations</dt>
+        <dd>We design reproducible evaluations for high-consequence biological tasks, focusing on robustness under fine-tuning, latent capability elicitation, and the risk that generative designs evade homology-based synthesis screening.</dd>
       </div>
       <div>
-        <dt>Proteins first</dt>
-        <dd>Our interpretability and evaluation work both start with proteins.</dd>
+        <dt>Why Proteins First</dt>
+        <dd>Protein language and structure models have a mature open-weights ecosystem and a direct, testable link between sequence and function. Starting with proteins lets us ground interpretability and evaluation methods in empirical data, such as deep mutational scanning benchmarks, before extending to genomic and nucleic acid models.</dd>
       </div>
     </dl>
   </section>
 
   <section class="band" id="subscribe">
-    <h2><span class="sine">subscribe to mailing list</span></h2>
+    <h2><span class="sine">Mailing List</span></h2>
     <div>
+      <p class="lead">Get updates on technical reports, benchmarks, and open-source tools for AI biosecurity.</p>
       <!-- To open the list, add this attribute to the form with your Buttondown username:
            action="https://buttondown.com/api/emails/embed-subscribe/USERNAME" -->
       <form id="form" method="post" novalidate>
         <input type="hidden" name="embed" value="1">
         <label class="sr" for="email">Email address</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="enter email..." required aria-describedby="status">
-        <button>subscribe</button>
+        <button>Subscribe</button>
       </form>
       <p id="status" role="status"></p>
     </div>
@@ -88,8 +88,10 @@
 </main>
 
 <footer>
-  <span>Candela, a 501(c)(3) nonprofit</span>
+  <span>Candela</span>
+  <span>Independent Biosecurity Research</span>
   <a href="https://github.com/saanviiyer/candela">GitHub</a>
+  <a href="https://github.com/saanviiyer/candela/issues/new">Contact</a>
 </footer>
 
 <script>
