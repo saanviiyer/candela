@@ -2,8 +2,11 @@
 
 Website for Candela, a nonprofit research lab for AI × Bio safety that concentrates on interpretability and evaluation techniques.
 
-The site is one static page, `index.html`, with no build step. GitHub Pages serves it from `main`.
+The site is static HTML with no build step. GitHub Pages serves it from `main`.
 
+- `index.html`: homepage
+- `vision/index.html`: full vision essay
+- `style.css`: styles for both pages
 - `logo.svg`: door, keyhole light and company name
 - `mark.svg`: main logo without the name
 - `favicon.svg`: keyhole only, for browser tabs

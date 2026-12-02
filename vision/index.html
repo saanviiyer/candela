@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our vision | Candela</title>
+<meta name="description" content="Why Candela brings white-box interpretability and evaluation to AI biosecurity.">
+<meta name="theme-color" content="#e8e8eb">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../" aria-label="Candela home"><img src="../mark.svg" alt=""><span>Candela</span></a>
+  <nav aria-label="Main">
+    <a href="../vision/" aria-current="page">Vision</a>
+    <a href="../#work">Work</a>
+    <a href="../#subscribe">Mailing list</a>
+  </nav>
+</header>
+
+<main>
+  <div class="essay">
+    <h1>Our vision</h1>
+    <article>
+      <p>Biosecurity is an emergent threat at the intersection of artificial intelligence and the life sciences. Generative models for proteins, genomes, and molecular design are rapidly compressing the timeline from biological concept to functional sequence. While these tools promise real advances in medicine and biotechnology, dual-use capabilities are scaling faster than the safeguards meant to contain them. Unlike software bugs that can be patched after deployment, a failure mode in biology carries irreversible, physical consequences.</p>
+      <p>Reducing this risk requires intervention across three stages of the pipeline: upstream, midstream, and downstream. Upstream interventions focus on data and training, attempting to filter hazardous biological information before a model ever learns it. Downstream interventions guard the boundary between digital designs and the physical wet lab, primarily through DNA synthesis screening. Both ends are necessary, yet both have structural limits. Data filtering is inherently porous, and synthesis screening struggles when generative models can design novel, functional sequences that evade homology-based checks. That leaves the midstream layer, the model itself, as a critical and under-addressed point of leverage.</p>
+      <p>Most current safety work at the model layer treats biological systems as black boxes, probing them with inputs and scoring their outputs. Behavioral benchmarks are useful, but they only show what a model does on the tests you thought to write. They miss latent capabilities, reward-hacking proxies, and safeguards that collapse under minor fine-tuning or adversarial prompting. White-box interpretability opens the model itself, letting us inspect internal representations, trace functional circuits, and test whether a safety intervention actually removed a dangerous capability or merely hid it.</p>
+      <p>At Candela, we want to shine light on and measure these models. Named after the SI unit of luminous intensity, we are an independent 501(c)(3) nonprofit focused on bringing white-box interpretability and rigorous evaluation techniques to AI biosecurity. By turning opaque biological models into measurable systems, we aim to give developers, biosecurity researchers, and policymakers the ground truth they need to deploy biological AI safely.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <span>Candela, a 501(c)(3) nonprofit</span>
+  <a href="https://github.com/saanviiyer/candela">GitHub</a>
+</footer>
+</body>
+</html>

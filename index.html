@@ -9,82 +9,22 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Playpen+Sans:wght@400;500&display=swap">
-<style>
-  :root {
-    color-scheme: light;
-    --grey: #e8e8eb;
-    --violet: #8a10a8;
-    --purple: #4c2a86;
-    --ink: #2c2140;
-    --amber: #fb9d05;
-    --yellow: #ffe100;
-    --hand: "Playpen Sans", "Comic Sans MS", cursive;
-    --text: "Figtree", system-ui, sans-serif;
-    /* one full sine period, tiled */
-    --sine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M-10 5C-5.76 9.67-4.24 9.67 0 5S5.76.33 10 5 15.76 9.67 20 5 25.76.33 30 5' fill='none' stroke='%234c2a86' stroke-width='2.2'/%3E%3C/svg%3E");
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--grey); color: var(--ink); font: 1.125rem/1.6 var(--text); }
-  main, footer { max-width: 70rem; margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 3.5rem); }
-  h1, h2, h3, p, ul { margin: 0; }
-  a { color: var(--violet); text-underline-offset: .2em; }
-  :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
-
-  .sine { padding-bottom: .42em; background: var(--sine) 0 100% / 20px 10px repeat-x; }
-
-  .hero { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 7vh, 5rem) clamp(3rem, 9vh, 6rem); }
-  .hero h1 { line-height: 0; }
-  .hero svg { width: 100%; height: auto; display: block; }
-  .hero ul { list-style: none; padding: 0; display: grid; gap: 1.5rem; font: 400 clamp(1.25rem, 2.1vw, 1.55rem)/1.6 var(--hand); color: var(--violet); }
-  .hero li { position: relative; padding-left: 2.1rem; }
-  .hero li::before { content: ""; position: absolute; left: 0; top: calc(.8em - 5px); width: 20px; height: 10px; background: var(--sine); }
-  .hero li:first-child { font-size: 1.4em; line-height: 1.35; }
-  .hero li:first-child::before { top: calc(.675em - 5px); }
-
-  .hero li:nth-child(2) { line-height: 1.95; }
-  .hero li:nth-child(2)::before { top: calc(.975em - 5px); }
-
-  .row { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vh, 3.25rem); }
-  h2 { font: 500 1.75rem/1.5 var(--hand); color: var(--violet); }
-  h3 { font: 500 1.2rem/1.5 var(--hand); color: var(--purple); margin-bottom: .25rem; }
-  .copy { max-width: 37rem; display: grid; gap: 1.1rem; padding-top: .35rem; }
-  .copy.work { gap: 1.9rem; }
-
-  .subscribe { align-items: center; row-gap: 1.5rem !important; }
-  .subscribe h2 { line-height: 1.8; text-wrap: balance; }
-  form { display: flex; max-width: 37rem; background: #fff; border: 4px solid var(--yellow); outline: 2px solid var(--amber); }
-  form:focus-within { outline: 3px solid var(--purple); }
-  input { flex: 1; min-width: 0; border: 0; background: none; padding: 1rem 1.1rem; font: 400 1.1rem var(--hand); color: var(--purple); }
-  input:focus { outline: none; }
-  input::placeholder { color: #75609b; opacity: 1; }
-  button { border: 0; background: var(--yellow); color: var(--purple); font: 500 1.05rem var(--hand); padding: 0 1.3rem; cursor: pointer; }
-  button:hover { background: var(--amber); }
-  #status { min-height: 1.6em; margin-top: .7rem; max-width: 37rem; font-size: 1rem; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-  footer { padding-block: 2rem 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 1rem; }
-  footer img { height: 3.5rem; }
-  footer a { margin-left: auto; }
-
-  /* the keyhole light switches on once */
-  @media (prefers-reduced-motion: no-preference) {
-    .beam { animation: shine .9s cubic-bezier(.2, .7, .2, 1); }
-    @keyframes shine { from { clip-path: inset(0 85% 0 0); } to { clip-path: inset(0); } }
-  }
-
-  @media (max-width: 760px) {
-    .hero, .row { grid-template-columns: minmax(0, 1fr); }
-    .hero svg { max-width: 21rem; }
-    .row { gap: .9rem; }
-    footer a { margin-left: 0; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <a class="home" href="./" aria-label="Candela home"><img src="mark.svg" alt=""><span>Candela</span></a>
+  <nav aria-label="Main">
+    <a href="vision/">Vision</a>
+    <a href="#work">Work</a>
+    <a href="#subscribe">Mailing list</a>
+  </nav>
+</header>
+
 <main>
   <section class="hero">
-    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 356 418" role="img" aria-label="Candela">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 356 418" role="img" aria-label="Candela">
 <g class="door" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <g stroke="#4c2a86"><path d="M43 40A36 36 0 0 1 115 40M64 40A15 15 0 0 1 94 40M92.5 33.5L111.4 24.4M88.4 28.3L101.4 11.9M82.3 25.4L87.0 4.9M75.7 25.4L71.0 4.9M69.6 28.3L56.6 11.9M65.5 33.5L46.6 24.4"/><path d="M17 55L31 40H143V172M143 300V393L126 408M126 56L143 40"/><path d="M29 70V377H112M29 377L17 406" stroke-width="4"/></g>
 <path stroke="#9413b3" d="M127 172V62Q127 54 119 54H22Q14 54 14 62V402Q14 410 22 410H119Q127 410 127 402V300"/></g>
@@ -95,42 +35,44 @@
 <g class="key"><path fill="#fb9d05" d="M78 172A37 37 0 0 1 98 240L101 290Q101 294 97 294H59Q55 294 55 290L58 240A37 37 0 0 1 78 172Z"/>
 <path fill="none" stroke="#fff04a" stroke-width="4" stroke-linecap="round" d="M97.8 214.2L104.7 213.2M93.1 203.9L98.4 199.3M83.5 197.8L85.4 191.0M72.5 197.8L70.6 191.0M62.9 203.9L57.6 199.3M58.2 214.2L51.3 213.2"/>
 <path fill="#fff200" d="M78 203A14 14 0 0 1 86 228.500L84 240L92 270Q93 274 89 274H67Q63 274 64 270L72 240L70 228.500A14 14 0 0 1 78 203Z"/></g>
-</svg></h1>
-    <ul>
-      <li>AI × Bio Safety</li>
-      <li>Concentrating on <span class="sine">Interpretability</span> and <span class="sine">Evaluation</span> techniques</li>
-      <li>501(c)(3) nonprofit</li>
-    </ul>
-  </section>
-
-  <section class="row" id="vision">
-    <div><h2><span class="sine">our vision</span></h2></div>
-    <div class="copy">
-      <p>AI models are gaining capabilities in biology. Keeping those capabilities safe requires knowing how a model represents biology and what it is able to do.</p>
-      <p>The candela is the unit of luminous intensity, the strength of light in a given direction. We took the name because we shine light into AI models and measure their capabilities in biology.</p>
+</svg>
+    <div>
+      <h1>AI × Bio Safety</h1>
+      <p>Concentrating on <span class="sine">Interpretability</span> and <span class="sine">Evaluation</span> techniques</p>
+      <p>501(c)(3) nonprofit</p>
+      <a class="button" href="#work">Our work →</a>
     </div>
   </section>
 
-  <section class="row" id="work">
-    <div><h2><span class="sine">our work</span></h2></div>
-    <div class="copy work">
-      <div>
-        <h3>Interpretability</h3>
-        <p>We are building methods for understanding the representations of biology inside models. The approach is white-box, which means we study a model’s weights and internal activations along with its outputs.</p>
-      </div>
-      <div>
-        <h3>Evaluation</h3>
-        <p>We develop evaluations that measure what AI models can do in biology.</p>
-      </div>
-      <div>
-        <h3>Proteins first</h3>
-        <p>Our interpretability and evaluation work both start with proteins.</p>
-      </div>
+  <section class="band" id="vision">
+    <h2><span class="sine">our vision</span></h2>
+    <div>
+      <p class="statement">We shine light on biological AI models and measure what they can do.</p>
+      <p>Candela is named after the SI unit of luminous intensity. We want developers, biosecurity researchers, and policymakers to have the ground truth they need to deploy biological AI safely.</p>
+      <a class="button" href="vision/">Read our full vision →</a>
     </div>
   </section>
 
-  <section class="row subscribe" id="subscribe">
-    <div><h2><span class="sine">subscribe to mailing list</span></h2></div>
+  <section class="band" id="work">
+    <h2><span class="sine">our work</span></h2>
+    <dl class="list">
+      <div>
+        <dt>Interpretability</dt>
+        <dd>We are building methods for understanding the representations of biology inside models. The approach is white-box, which means we study a model’s weights and internal activations along with its outputs.</dd>
+      </div>
+      <div>
+        <dt>Evaluation</dt>
+        <dd>We develop evaluations that measure what AI models can do in biology.</dd>
+      </div>
+      <div>
+        <dt>Proteins first</dt>
+        <dd>Our interpretability and evaluation work both start with proteins.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band" id="subscribe">
+    <h2><span class="sine">subscribe to mailing list</span></h2>
     <div>
       <!-- To open the list, add this attribute to the form with your Buttondown username:
            action="https://buttondown.com/api/emails/embed-subscribe/USERNAME" -->
@@ -146,7 +88,6 @@
 </main>
 
 <footer>
-  <img src="mark.svg" alt="">
   <span>Candela, a 501(c)(3) nonprofit</span>
   <a href="https://github.com/saanviiyer/candela">GitHub</a>
 </footer>
