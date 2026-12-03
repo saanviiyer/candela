@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -24,8 +24,8 @@
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
+<main>
+  <section class="hero wrap">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 356 418" role="img" aria-label="Candela">
 <g class="door" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <g stroke="#4C2A86"><path d="M43 40A36 36 0 0 1 115 40M64 40A15 15 0 0 1 94 40M92.5 33.5L111.4 24.4M88.4 28.3L101.4 11.9M82.3 25.4L87.0 4.9M75.7 25.4L71.0 4.9M69.6 28.3L56.6 11.9M65.5 33.5L46.6 24.4"/><path d="M17 55L31 40H143V172M143 300V393L126 408M126 56L143 40"/></g>
@@ -46,69 +46,85 @@
     </div>
   </section>
 
-  <section id="intervene">
-    <h2>Where we intervene</h2>
-    <p class="sub">Safety across the biological AI development pipeline</p>
-    <div class="pipeline">
-      <div class="stage"><span class="n">01</span><svg viewBox="0 0 230 165" aria-hidden="true"><g fill="#C9C4D1" stroke="#635C70" stroke-width="2.5"><rect x="3" y="3" width="155" height="77" rx="8"/><rect x="26" y="30" width="155" height="77" rx="8"/><rect x="49" y="57" width="155" height="77" rx="8"/><rect x="72" y="84" width="155" height="77" rx="8"/></g></svg><h3>Upstream</h3><p>Training data</p></div>
-      <svg class="arrow" viewBox="0 0 50 40" aria-hidden="true"><path d="M2 20H47M29 2L47 20L29 38" fill="none" stroke="#8F889B" stroke-width="4"/></svg>
-      <div class="stage ours"><span class="n">02</span><svg viewBox="0 0 209 150" aria-hidden="true"><path fill="none" stroke="#D6CBE8" stroke-width="3" d="M16 16L75 75M16 75L75 134M75 16L134 75M75 75L134 134M134 16L193 75M134 75L193 134M16 134L75 16M75 134L134 16M134 134L193 16"/><circle cx="16" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="16" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="16" cy="134" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="134" r="13.5" fill="#D6CBE8"/><circle cx="134" cy="16" r="13.5" fill="#E8C46A"/><circle cx="134" cy="75" r="13.5" fill="#E8C46A"/><circle cx="134" cy="134" r="13.5" fill="#E8C46A"/><circle cx="193" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="193" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="193" cy="134" r="13.5" fill="#D6CBE8"/></svg><h3>Midstream</h3><p>Model internals</p></div>
-      <p class="focus">Candela’s primary focus</p>
-      <svg class="arrow" viewBox="0 0 50 40" aria-hidden="true"><path d="M2 20H47M29 2L47 20L29 38" fill="none" stroke="#8F889B" stroke-width="4"/></svg>
-      <div class="stage"><span class="n">03</span><svg viewBox="0 0 156 174" aria-hidden="true"><path fill="#C9C4D1" d="M28 118H128L145 152Q144 162 130 162H26Q12 162 11 152Z"/><path fill="none" stroke="#292334" stroke-width="5.5" stroke-linejoin="round" d="M31 5H125M45 5V68L6 148Q0 168 26 168H130Q156 168 150 148L111 68V5"/></svg><h3>Downstream</h3><p>Physical deployment</p></div>
-    </div>
-    <div class="explain">
-      <h3>Understanding safety at the model level</h3>
-      <p>We complement existing training-data safeguards and synthesis screening by investigating what biological models learn and how reliably safety interventions work.</p>
-    </div>
-  </section>
-
-  <section id="research">
-    <h2>Research directions</h2>
-    <div class="directions">
-      <div>
-        <svg viewBox="0 0 616 361" aria-hidden="true">
+  <section class="story" id="intervene">
+    <span class="anchor"></span>
+    <div class="stage">
+      <div class="scene wrap">
+        <h2>Where we intervene</h2>
+        <p class="sub">Safety across the biological AI development pipeline</p>
+        <div class="pipeline">
+          <div class="step" data-in="-0.5"><span class="n">01</span><svg viewBox="0 0 230 165" aria-hidden="true"><g fill="#C9C4D1" stroke="#635C70" stroke-width="2.5"><rect x="3" y="3" width="155" height="77" rx="8"/><rect x="26" y="30" width="155" height="77" rx="8"/><rect x="49" y="57" width="155" height="77" rx="8"/><rect x="72" y="84" width="155" height="77" rx="8"/></g></svg><div><h3>Upstream</h3><p>Training data</p></div></div>
+          <svg class="arrow" data-in="0.1" viewBox="0 0 50 40" aria-hidden="true"><path d="M2 20H47M29 2L47 20L29 38" fill="none" stroke="#8F889B" stroke-width="4"/></svg>
+          <div class="step ours" data-in="0.2"><span class="n">02</span><svg viewBox="0 0 209 150" aria-hidden="true"><path fill="none" stroke="#D6CBE8" stroke-width="3" d="M16 16L75 75M16 75L75 134M75 16L134 75M75 75L134 134M134 16L193 75M134 75L193 134M16 134L75 16M75 134L134 16M134 134L193 16"/><circle cx="16" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="16" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="16" cy="134" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="75" cy="134" r="13.5" fill="#D6CBE8"/><circle cx="134" cy="16" r="13.5" fill="#E8C46A"/><circle cx="134" cy="75" r="13.5" fill="#E8C46A"/><circle cx="134" cy="134" r="13.5" fill="#E8C46A"/><circle cx="193" cy="16" r="13.5" fill="#D6CBE8"/><circle cx="193" cy="75" r="13.5" fill="#D6CBE8"/><circle cx="193" cy="134" r="13.5" fill="#D6CBE8"/></svg><div><h3>Midstream</h3><p>Model internals</p></div></div>
+          <p class="focus" data-in="0.95">Candela’s primary focus</p>
+          <svg class="arrow" data-in="0.45" viewBox="0 0 50 40" aria-hidden="true"><path d="M2 20H47M29 2L47 20L29 38" fill="none" stroke="#8F889B" stroke-width="4"/></svg>
+          <div class="step" data-in="0.55"><span class="n">03</span><svg viewBox="0 0 156 174" aria-hidden="true"><path fill="#C9C4D1" d="M28 118H128L145 152Q144 162 130 162H26Q12 162 11 152Z"/><path fill="none" stroke="#292334" stroke-width="5.5" stroke-linejoin="round" d="M31 5H125M45 5V68L6 148Q0 168 26 168H130Q156 168 150 148L111 68V5"/></svg><div><h3>Downstream</h3><p>Physical deployment</p></div></div>
+        </div>
+      </div>
+      <div class="room">
+        <canvas aria-hidden="true"></canvas>
+        <div class="panels wrap">
+          <div class="panel explain" data-from="1.95" data-to="2.8">
+            <h3>Understanding safety at the model level</h3>
+            <p>We complement existing training-data safeguards and synthesis screening by investigating what biological models learn and how reliably safety interventions work.</p>
+          </div>
+          <h2 class="panel label" id="research" data-from="2.8" data-to="5.5">Research directions</h2>
+          <div class="panel" data-from="2.85" data-to="4.1">
+            <svg viewBox="0 0 616 361" aria-hidden="true">
           <path d="M26 26L167 26M26 129L167 129M26 232L167 232M26 335L167 335M167 26L308 26M167 129L308 129M167 232L308 232M167 335L308 335M308 26L449 26M308 129L449 129M308 232L449 232M308 335L449 335M449 26L590 26M449 129L590 129M449 232L590 232M449 335L590 335M167 26L308 129M167 129L308 232M167 335L308 26M167 232L308 335M308 26L449 232M308 129L449 335M308 335L449 129M449 26L590 335M449 129L590 26M449 232L590 129M449 335L590 232" fill="none" stroke="#A9A1B8" stroke-width="2.5"/>
           <path d="M26 129L167 232L308 232L449 26L590 129" fill="none" stroke="#E8C46A" stroke-width="11" stroke-linejoin="round"/>
           <g fill="#4C2A86"><circle cx="26" cy="26" r="19"/><circle cx="26" cy="232" r="19"/><circle cx="26" cy="335" r="19"/><circle cx="167" cy="26" r="19"/><circle cx="167" cy="129" r="19"/><circle cx="167" cy="335" r="19"/><circle cx="308" cy="26" r="19"/><circle cx="308" cy="129" r="19"/><circle cx="308" cy="335" r="19"/><circle cx="449" cy="129" r="19"/><circle cx="449" cy="232" r="19"/><circle cx="449" cy="335" r="19"/><circle cx="590" cy="26" r="19"/><circle cx="590" cy="232" r="19"/><circle cx="590" cy="335" r="19"/></g>
           <g fill="#E8C46A"><circle cx="26" cy="129" r="19"/><circle cx="167" cy="232" r="19"/><circle cx="308" cy="232" r="19"/><circle cx="449" cy="26" r="19"/><circle cx="590" cy="129" r="19"/></g>
         </svg>
-        <h3>01 / Interpretability</h3>
-        <p>Understanding how biological knowledge and functional information are represented inside models.</p>
-        <h4>Open questions</h4>
-        <ul>
-          <li>Do safety interventions remove dual-use capabilities, or do they hide them?</li>
-          <li>When a model predicts function well, has it learned the biology or a proxy for it?</li>
-          <li>Can interpretability provide reliable evidence for safety?</li>
-        </ul>
-      </div>
-      <div>
-        <svg viewBox="0 0 616 361" aria-hidden="true"><rect x="31" y="0" width="84" height="64" rx="4" fill="#FAF3E1"/><rect x="125" y="0" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="219" y="0" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="313" y="0" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="407" y="0" width="84" height="64" rx="4" fill="#826AAA"/><rect x="501" y="0" width="84" height="64" rx="4" fill="#F6E7C3"/><rect x="31" y="73" width="84" height="64" rx="4" fill="#826AAA"/><rect x="125" y="73" width="84" height="64" rx="4" fill="#F6E7C3"/><rect x="219" y="73" width="84" height="64" rx="4" fill="#A694C2"/><rect x="313" y="73" width="84" height="64" rx="4" fill="#EDEAF3"/><rect x="407" y="73" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="501" y="73" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="31" y="146" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="125" y="146" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="219" y="146" width="84" height="64" rx="4" fill="#F1DCA6"/><rect x="313" y="146" width="84" height="64" rx="4" fill="#826AAA"/><rect x="407" y="146" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="501" y="146" width="84" height="64" rx="4" fill="#A694C2"/><rect x="31" y="219" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="125" y="219" width="84" height="64" rx="4" fill="#A694C2"/><rect x="219" y="219" width="84" height="64" rx="4" fill="#EDEAF3"/><rect x="313" y="219" width="84" height="64" rx="4" fill="#EDD088"/><rect x="407" y="219" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="501" y="219" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="31" y="292" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="125" y="292" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="219" y="292" width="84" height="64" rx="4" fill="#826AAA"/><rect x="313" y="292" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="407" y="292" width="84" height="64" rx="4" fill="#E8C46A"/><rect x="501" y="292" width="84" height="64" rx="4" fill="#EDEAF3"/></svg>
-        <h3>02 / Evaluations</h3>
-        <p>Measuring biological model capabilities, limitations and the reliability of safety interventions.</p>
-        <h4>Open questions</h4>
-        <ul>
-          <li>How well do safeguards hold up after a model is fine-tuned?</li>
-          <li>Which latent capabilities do behavioral benchmarks fail to capture?</li>
-          <li>How dependable is homology-based synthesis screening as generative models improve?</li>
-        </ul>
+            <h3>01 / Interpretability</h3>
+            <p>Understanding how biological knowledge and functional information are represented inside models.</p>
+          </div>
+          <div class="panel" data-from="4.35" data-to="5.55">
+            <svg viewBox="0 0 616 361" aria-hidden="true"><rect x="31" y="0" width="84" height="64" rx="4" fill="#FAF3E1"/><rect x="125" y="0" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="219" y="0" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="313" y="0" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="407" y="0" width="84" height="64" rx="4" fill="#826AAA"/><rect x="501" y="0" width="84" height="64" rx="4" fill="#F6E7C3"/><rect x="31" y="73" width="84" height="64" rx="4" fill="#826AAA"/><rect x="125" y="73" width="84" height="64" rx="4" fill="#F6E7C3"/><rect x="219" y="73" width="84" height="64" rx="4" fill="#A694C2"/><rect x="313" y="73" width="84" height="64" rx="4" fill="#EDEAF3"/><rect x="407" y="73" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="501" y="73" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="31" y="146" width="84" height="64" rx="4" fill="#B7AACF"/><rect x="125" y="146" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="219" y="146" width="84" height="64" rx="4" fill="#F1DCA6"/><rect x="313" y="146" width="84" height="64" rx="4" fill="#826AAA"/><rect x="407" y="146" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="501" y="146" width="84" height="64" rx="4" fill="#A694C2"/><rect x="31" y="219" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="125" y="219" width="84" height="64" rx="4" fill="#A694C2"/><rect x="219" y="219" width="84" height="64" rx="4" fill="#EDEAF3"/><rect x="313" y="219" width="84" height="64" rx="4" fill="#EDD088"/><rect x="407" y="219" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="501" y="219" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="31" y="292" width="84" height="64" rx="4" fill="#5E3F92"/><rect x="125" y="292" width="84" height="64" rx="4" fill="#C9BFDB"/><rect x="219" y="292" width="84" height="64" rx="4" fill="#826AAA"/><rect x="313" y="292" width="84" height="64" rx="4" fill="#DBD4E7"/><rect x="407" y="292" width="84" height="64" rx="4" fill="#E8C46A"/><rect x="501" y="292" width="84" height="64" rx="4" fill="#EDEAF3"/></svg>
+            <h3>02 / Evaluations</h3>
+            <p>Measuring biological model capabilities, limitations and the reliability of safety interventions.</p>
+          </div>
+          <div class="panel initial" data-from="5.95">
+            <img src="protein.png" width="440" height="440" alt="Ribbon diagram of a barrel-shaped protein, with gold strands and purple helices">
+            <div>
+              <h3>Our initial focus: proteins</h3>
+              <p>Protein models offer a tractable starting point for connecting internal representations to experimentally measured biological function.</p>
+              <small>Pictured: green fluorescent protein, PDB entry 1EMA.</small>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="initial">
-      <img src="protein.png" width="440" height="440" alt="Ribbon diagram of a barrel-shaped protein, with gold strands and purple helices">
-      <div>
-        <h3>Our initial focus: proteins</h3>
-        <p>Protein models offer a tractable starting point for connecting internal representations to experimentally measured biological function.</p>
-        <small>Pictured: green fluorescent protein, PDB entry 1EMA.</small>
-      </div>
-    </div>
-    <!-- Add research projects here as they become active. Each needs a title, research question,
-         status, technical summary, and links to any paper or code. -->
   </section>
 
-  <section class="vision" id="vision">
+  <!-- Add research projects here as they become active. Each needs a title, research question,
+       status, technical summary, and links to any paper or code. -->
+
+  <section class="questions wrap">
+    <h2>Open questions</h2>
+    <div>
+      <div>
+        <h3>Interpretability</h3>
+        <ul>
+          <li class="light">Do safety interventions remove dual-use capabilities, or do they hide them?</li>
+          <li class="light">When a model predicts function well, has it learned the biology or a proxy for it?</li>
+          <li class="light">Can interpretability provide reliable evidence for safety?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Evaluations</h3>
+        <ul>
+          <li class="light">How well do safeguards hold up after a model is fine-tuned?</li>
+          <li class="light">Which latent capabilities do behavioral benchmarks fail to capture?</li>
+          <li class="light">How dependable is homology-based synthesis screening as generative models improve?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision wrap" id="vision">
     <h2>Our vision</h2>
-    <p class="statement">Biological foundation models are scaling faster than our ability to verify what they know or can be steered to design.</p>
+    <p class="statement light">Biological foundation models are scaling faster than our ability to verify what they know or can be steered to design.</p>
     <div>
       <p>Behavioral benchmarks alone may fail to capture latent capabilities, or safeguards that collapse under fine-tuning. Named after the SI unit of luminous intensity, Candela builds white-box methods to measure internal biological representations and give developers, biosecurity researchers, and policymakers empirically grounded evidence.</p>
       <p><a href="vision/">Read our full vision</a></p>
@@ -116,7 +132,7 @@
   </section>
 
   <!-- Hidden until Buttondown is connected. Replace USERNAME, then delete the "hidden" attribute. -->
-  <section id="subscribe" hidden>
+  <section id="subscribe" class="wrap" hidden>
     <h2>Mailing list</h2>
     <p class="sub">Get updates on technical reports, benchmarks, and open-source tools.</p>
     <form action="https://buttondown.com/api/emails/embed-subscribe/USERNAME" method="post">
@@ -138,5 +154,6 @@
     </nav>
   </div>
 </footer>
+<script src="story.js?v=1"></script>
 </body>
 </html>

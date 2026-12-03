@@ -12,7 +12,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0938rem/1.65 var(--sans); }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 1.0938rem/1.65 var(--sans); }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 svg, img { display: block; max-width: 100%; }
@@ -51,29 +51,36 @@ main { padding-bottom: var(--gap); }
 
 /* where we intervene */
 .pipeline { margin-top: 2.75rem; display: grid; grid-template-columns: 1fr 3.5rem 1fr 3.5rem 1fr; align-items: center; }
-.stage { align-self: stretch; padding: 1.5rem 1.5rem 2rem; border: 2px solid #d3cfd8; border-radius: 10px; background: #fff; text-align: center; }
-.stage .n { display: block; text-align: left; color: var(--soft); font-size: 1.125rem; letter-spacing: .02em; }
-.stage svg { height: 8.5rem; margin: .5rem auto 1.25rem; }
-.stage p { margin-top: .3rem; }
-.stage.ours { background: var(--purple); border-color: var(--purple); color: #fff; }
-.stage.ours .n { color: var(--gold); }
+.step { align-self: stretch; padding: 1.5rem 1.5rem 2rem; border: 2px solid #d3cfd8; border-radius: 10px; background: #fff; text-align: center; }
+.step .n { display: block; text-align: left; color: var(--soft); font-size: 1.125rem; letter-spacing: .02em; }
+.step svg { height: 8.5rem; margin: .5rem auto 1.25rem; }
+.step p { margin-top: .3rem; }
+.step > div { margin: 0; }
+.step.ours { background: var(--purple); border-color: var(--purple); color: #fff; }
+.step.ours .n { color: var(--gold); }
 .arrow { width: 1.9rem; margin-inline: auto; }
 .focus { grid-column: 3; grid-row: 2; margin-top: 1rem; white-space: nowrap; display: flex; flex-direction: column; align-items: center; color: var(--purple); font-size: 1.1875rem; font-weight: 600; }
 .focus::before { content: ""; width: 100%; height: .8rem; margin-bottom: .6rem; border: 3px solid var(--purple); border-top: 0; }
-.explain { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 4.5rem); }
+/* inside the model: this is the plain layout, and .motion below turns it into the scroll story */
+.room canvas { display: none; }
+.panels { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 4.5rem); }
+.panel > svg { width: 100%; height: auto; max-width: 27rem; margin: 0 auto 2rem; }
+.panel p { margin-top: .5rem; max-width: 32rem; }
+.explain, .label, .panels > .initial { grid-column: 1 / -1; }
+.label { margin-top: 2.5rem; }
 
-/* research directions */
-.directions { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 4.5rem); }
-.directions svg { width: 100%; height: auto; max-width: 27rem; margin: 0 auto 2rem; }
-.directions p { margin-top: .5rem; max-width: 32rem; }
-.directions h4 { margin: 1.6rem 0 0; font-size: 1rem; font-weight: 600; color: var(--purple); }
-.directions li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
-.directions li:last-child { border-bottom: 0; }
-.initial { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: center; }
+.initial { padding-top: 3rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: center; }
 .initial img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .initial h3 { font-size: 1.25rem; }
 .initial p { margin-top: .5rem; max-width: 44rem; }
 .initial small { display: block; margin-top: .6rem; color: var(--soft); font-size: .875rem; }
+
+/* open questions */
+.questions > div { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 4.5rem); }
+.questions h3 { font-size: 1rem; color: var(--purple); }
+.questions li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); font: 1.375rem/1.4 var(--serif); }
+.questions li:last-child { border-bottom: 0; }
+.light i { font-style: normal; }
 
 .vision { padding-top: var(--gap); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); }
 .vision h2 { grid-column: 1 / -1; }
@@ -97,15 +104,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer nav { flex-wrap: wrap; gap: .25rem 1.5rem; }
 footer nav a { padding: 0; }
 
-/* the keyhole light opens once */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .beam { animation: shine .9s cubic-bezier(.2, .7, .2, 1); }
-  @keyframes shine { from { clip-path: inset(0 85% 0 0); } to { clip-path: inset(0); } }
-}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (max-width: 820px) {
-  .hero, .explain, .directions, .vision, .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .hero, .panels, .questions > div, .vision, .pipeline { grid-template-columns: minmax(0, 1fr); }
   .hero > svg { width: 13rem; }
   .arrow { transform: rotate(90deg); margin-block: .9rem; }
   .focus { grid-column: 1; grid-row: auto; margin-top: .6rem; }
@@ -113,4 +115,55 @@ footer nav a { padding: 0; }
 @media (max-width: 520px) {
   .initial { grid-template-columns: minmax(0, 1fr); }
   .initial img { width: 11rem; }
+}
+
+/* ---------- scroll story (story.js adds .motion) ---------- */
+.motion .hero { position: relative; }
+.motion .hero > svg { overflow: visible; }
+.motion .hero > div { position: relative; }
+.motion .hero .beam { transform-origin: 80px 228px; }
+
+.motion .story { position: relative; height: 780vh; height: 780svh; margin-top: 0; }
+.motion .anchor { position: absolute; top: 330vh; top: 330svh; scroll-margin-top: 0; }
+.motion .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.motion .scene { height: 100%; padding-top: 4rem; display: flex; flex-direction: column; justify-content: center; }
+.motion .pipeline { margin-top: clamp(1.25rem, 4vh, 2.75rem); }
+.motion .step.ours {
+  --mix: calc(var(--on, 0) * 100%);
+  background: color-mix(in srgb, var(--purple) var(--mix), #fff);
+  border-color: color-mix(in srgb, var(--purple) var(--mix), #d3cfd8);
+  color: color-mix(in srgb, #fff var(--mix), var(--ink));
+}
+.motion .step.ours .n { color: color-mix(in srgb, var(--gold) var(--mix), var(--soft)); }
+
+.motion .room { position: absolute; inset: 0; visibility: hidden; background: var(--purple); color: #fff; }
+.motion .room canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.motion .panels { position: relative; display: block; height: 100%; margin-top: 0; }
+.motion .panel { position: absolute; left: 0; top: 40%; width: 40%; margin: 0; padding: 0; border: 0; display: block; opacity: 0; }
+.motion .panel > svg, .motion .panel > img { display: none; }
+.motion .panel h3 { font: 400 clamp(1.9rem, 3.4vw, 3rem)/1.12 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.motion .panel p { margin-top: 1.1rem; font-size: 1.1875rem; color: #e9e3f3; }
+.motion .panel small { margin-top: 1.1rem; color: #c3b6da; }
+.motion .label { top: 31%; font-size: 1rem; letter-spacing: 0; color: var(--gold); }
+.motion .explain, .motion .panel.initial { top: 34%; }
+
+.inside .top { background: #2b1850; border-color: #46306f; }
+.inside .top a { color: #fff; }
+.inside .home img { content: url(mark-light.svg); }
+
+@media (max-width: 820px) {
+  .motion .scene { justify-content: flex-start; padding-top: 5rem; }
+  .motion .scene .sub { margin-top: .2rem; font-size: 1rem; }
+  .motion .step { display: grid; grid-template-columns: 1.6rem 6.5rem 1fr; gap: 1rem; align-items: center; padding: .8rem 1rem; text-align: left; }
+  .motion .step .n { font-size: .9375rem; align-self: start; }
+  .motion .step svg { height: auto; max-height: min(4.6rem, 11svh); max-width: 100%; margin: 0 auto; }
+  .motion .step h3 { font-size: 1.25rem; }
+  .motion .step p { margin-top: 0; }
+  .motion .arrow { width: 1.4rem; margin-block: .45rem; }
+  .motion .focus { margin-top: .35rem; font-size: 1.0625rem; }
+  .motion .focus::before { margin-bottom: .3rem; height: .55rem; }
+  .motion .panel, .motion .explain, .motion .panel.initial { top: 58%; width: 100%; }
+  .motion .label { top: 53%; }
+  .motion .panel p { margin-top: .7rem; font-size: 1.0625rem; }
+  .motion .panel small { margin-top: .7rem; }
 }

@@ -7,10 +7,11 @@ The site is static HTML with no build step. GitHub Pages serves it from `main`.
 - `index.html`: homepage
 - `vision/index.html`: full vision essay
 - `about/index.html`: stage, collaboration, and disclosure policy
+- `story.js`: scroll story on the homepage. The page falls back to a static layout without it, with reduced motion, or in very short windows
 - `style.css`: styles for all pages
 - `protein.png`: green fluorescent protein, rendered from PDB entry 1EMA with 3Dmol.js
 - `logo.svg`: door, keyhole light and company name
-- `mark.svg`: main logo without the name
+- `mark.svg`: main logo without the name (`mark-light.svg` is for dark backgrounds)
 - `favicon.svg`: keyhole only, for browser tabs
 
 Preview locally:
