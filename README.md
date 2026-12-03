@@ -6,7 +6,9 @@ The site is static HTML with no build step. GitHub Pages serves it from `main`.
 
 - `index.html`: homepage
 - `vision/index.html`: full vision essay
-- `style.css`: styles for both pages
+- `about/index.html`: stage, collaboration, and disclosure policy
+- `style.css`: styles for all pages
+- `protein.png`: green fluorescent protein, rendered from PDB entry 1EMA with 3Dmol.js
 - `logo.svg`: door, keyhole light and company name
 - `mark.svg`: main logo without the name
 - `favicon.svg`: keyhole only, for browser tabs
@@ -19,10 +21,8 @@ python3 -m http.server 8000
 
 ## Mailing list
 
-The form is built for [Buttondown](https://buttondown.com) and is not connected to an account yet. To connect it, add this attribute to the `<form>` in `index.html`, with your Buttondown username:
+The signup section in `index.html` is hidden until a [Buttondown](https://buttondown.com) account exists. To turn it on, replace `USERNAME` in the form's `action` with your Buttondown username and delete the `hidden` attribute on the section.
 
-```html
-action="https://buttondown.com/api/emails/embed-subscribe/USERNAME"
-```
+## Research projects
 
-Until then, the form tells visitors that their address was not saved.
+Add projects to the research section of `index.html` as they become active. Each one needs a title, research question, status, technical summary, and links to any paper or code.
